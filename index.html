@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Grand Quiz du Football</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="quiz-container">
+    
+    <div id="global-header">
+        <div id="promo-banner">
+            <p>🎁 <strong>Bons Plans Paris Sportifs</strong> 🎁</p>
+            <div class="promo-codes-container">
+                <span class="promo-code">WINAMAX : <strong>LEMIFE</strong></span>
+                <span class="promo-code">BETCLIC : <strong>LEMSP7KP</strong></span>
+            </div>
+        </div>
+        
+        <div class="qi-display">
+            🧠 QI Football : <span id="qi-score">100</span><br>
+            ⭐ Statut : <strong id="qi-rank" class="rank-text">Joueur amateur</strong>
+        </div>
+    </div>
+
+    <div id="start-screen">
+        <div id="categories-menu">
+            <button class="btn btn-category" onclick="chooseCategory('Ligue des Champions')">🏆 Ligue des Champions</button>
+            <button class="btn btn-category" onclick="chooseCategory('Coupe du Monde')">🌍 Coupe du Monde</button>
+            <button class="btn btn-category" onclick="chooseCategory('Ligue 1')">🇫🇷 Ligue 1</button>
+            <button class="btn btn-category" onclick="chooseCategory('Premier League')">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</button>
+            <button class="btn btn-category" onclick="chooseCategory('La Liga')">🇪🇸 La Liga</button>
+            <button class="btn btn-category" onclick="chooseCategory('Serie A')">🇮🇹 Serie A</button>
+            <button class="btn btn-category" onclick="chooseCategory('Bundesliga')">🇩🇪 Bundesliga</button>
+            <button class="btn btn-category" onclick="chooseCategory('Toutes')">🎲 Mode Aléatoire (Toutes)</button>
+        </div>
+    </div>
+
+    <div id="difficulty-screen" class="hidden">
+        <p id="selected-theme-display" style="font-size: 1.2em; font-weight: bold; color: var(--primary-color);">Thème : ...</p>
+        
+        <div id="difficulty-menu">
+            <button id="btn-amateur" class="btn" style="background-color: #2ecc71;" onclick="startQuiz('Amateur')">🟢 Amateur</button>
+            <button id="btn-pro" class="btn" style="background-color: #f39c12;" onclick="startQuiz('Pro')">🟠 Pro</button>
+            <button id="btn-legende" class="btn" style="background-color: #e74c3c;" onclick="startQuiz('Légende')">🔴 Légende</button>
+        </div>
+        <button class="btn btn-category" style="margin-top: 20px;" onclick="location.reload()">🔙 Retour aux thèmes</button>
+    </div>
+
+    <div id="question-screen" class="hidden">
+        <div id="progress-bar-container">
+            <div id="progress-bar"></div>
+        </div>
+        
+        <div id="match-tools">
+            <div id="cards-indicator">Arbitrage : <span id="card-status">🟩</span></div>
+            <button id="btn-var" onclick="useVAR()">📺 Demander la VAR</button>
+        </div>
+
+        <div id="stats">
+            <span id="score-display">Score : 0</span>
+            <span id="category-display">Catégorie</span>
+        </div>
+        
+        <div id="timer-display">⏱️ <span id="time">15</span>s</div>
+        <h2 id="question-text">La question apparaîtra ici</h2>
+        <div id="answers-container"></div>
+    </div>
+
+    <div id="end-screen" class="hidden">
+        <h1 id="end-title">Coup de sifflet final ! 🏁</h1>
+        <p id="end-message">Ton score final : <span id="final-score">0</span> / <span id="total-questions">0</span></p>
+        <button class="btn" onclick="location.reload()">Retour au vestiaire (Menu)</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
